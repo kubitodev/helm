@@ -2,6 +2,7 @@
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
+  namespace: {{ .Release.Namespace }}
   name: {{ .Release.Name }}-lidarr
   labels:
     app.kubernetes.io/name: lidarr

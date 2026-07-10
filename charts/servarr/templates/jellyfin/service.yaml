@@ -2,6 +2,7 @@
 apiVersion: v1
 kind: Service
 metadata:
+  namespace: {{ .Release.Namespace }}
   name: {{ .Release.Name }}-jellyfin
   labels:
     app.kubernetes.io/name: jellyfin

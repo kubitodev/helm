@@ -2,6 +2,7 @@
 apiVersion: autoscaling/v2beta1
 kind: HorizontalPodAutoscaler
 metadata:
+  namespace: {{ .Release.Namespace }}
   name: {{ .Release.Name }}-prowlarr
   labels:
     app.kubernetes.io/name: prowlarr
