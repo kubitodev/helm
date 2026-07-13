@@ -53,9 +53,9 @@ spec:
           emptyDir: { }
           {{- end }}
         - name: media
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.bazarr.persistence.enabled }}
+          {{- if and .Values.bazarr.persistence.enabled (include "servarr.mediaEnabled" .) }}
           persistentVolumeClaim:
-            claimName: {{ if .Values.jellyfin.persistence.media.existingClaim }}{{ .Values.jellyfin.persistence.media.existingClaim }}{{- else }}{{ .Release.Name }}-jellyfin-media{{- end }}
+            claimName: {{ include "servarr.mediaClaimName" . }}
           {{- else }}
           emptyDir: { }
           {{- end }}
@@ -71,12 +71,12 @@ spec:
           volumeMounts:
             - mountPath: /config
               name: config
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.sonarr.persistence.enabled .Values.bazarr.persistence.enabled }}
+          {{- if and .Values.sonarr.persistence.enabled .Values.bazarr.persistence.enabled (include "servarr.mediaEnabled" .) }}
             - mountPath: "/media/{{ .Values.sonarr.persistence.path }}"
               name: media
               subPath: {{ .Values.sonarr.persistence.path }}
           {{- end }}
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.radarr.persistence.enabled .Values.bazarr.persistence.enabled }}
+          {{- if and .Values.radarr.persistence.enabled .Values.bazarr.persistence.enabled (include "servarr.mediaEnabled" .) }}
             - mountPath: "/media/{{ .Values.radarr.persistence.path }}"
               name: media
               subPath: {{ .Values.radarr.persistence.path }}

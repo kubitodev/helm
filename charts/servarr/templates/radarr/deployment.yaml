@@ -40,7 +40,7 @@ spec:
       serviceAccountName: {{ .Values.radarr.serviceAccount.name | default (printf "%s-radarr" .Release.Name) }}
       securityContext:
         {{- toYaml .Values.radarr.podSecurityContext | nindent 8 }}
-      {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.radarr.persistence.enabled }}
+      {{- if and .Values.radarr.persistence.enabled (include "servarr.mediaEnabled" .) }}
       initContainers:
         - name: init-directories
           image: busybox
@@ -61,9 +61,9 @@ spec:
           emptyDir: { }
           {{- end }}
         - name: media
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.radarr.persistence.enabled }}
+          {{- if and .Values.radarr.persistence.enabled (include "servarr.mediaEnabled" .) }}
           persistentVolumeClaim:
-            claimName: {{ if .Values.jellyfin.persistence.media.existingClaim }}{{ .Values.jellyfin.persistence.media.existingClaim }}{{- else }}{{ .Release.Name }}-jellyfin-media{{- end }}
+            claimName: {{ include "servarr.mediaClaimName" . }}
           {{- else }}
           emptyDir: { }
           {{- end }}
@@ -79,7 +79,7 @@ spec:
           volumeMounts:
             - mountPath: /config
               name: config
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.radarr.persistence.enabled }}
+          {{- if and .Values.radarr.persistence.enabled (include "servarr.mediaEnabled" .) }}
             - mountPath: /media
               name: media
           {{- end }}
