@@ -1,5 +1,14 @@
 ## Default values for Jellyfin
 
+## @section Shared media parameters
+
+## @param sharedMedia.enabled Mount a shared /media volume on every *arr container independently of Jellyfin. Requires sharedMedia.existingClaim. When false, the chart falls back to the legacy jellyfin.persistence.media path so existing deployments keep working unchanged.
+## @param sharedMedia.existingClaim Name of an existing PersistentVolumeClaim to mount as /media on the *arr containers. Required when sharedMedia.enabled is true; ignored otherwise.
+##
+sharedMedia:
+  enabled: false
+  existingClaim: ""
+
 ## @section Jellyfin parameters
 
 ## @param jellyfin.enabled Whether to enable Jellyfin.

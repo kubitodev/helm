@@ -42,6 +42,13 @@ The command removes all the Kubernetes components associated with the chart and 
 
 ## Parameters
 
+### Shared media parameters
+
+| Name                        | Description                                                                                                                                                                                                                                        | Value   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `sharedMedia.enabled`       | Mount a shared /media volume on every *arr container independently of Jellyfin. Requires sharedMedia.existingClaim. When false, the chart falls back to the legacy jellyfin.persistence.media path so existing deployments keep working unchanged. | `false` |
+| `sharedMedia.existingClaim` | Name of an existing PersistentVolumeClaim to mount as /media on the *arr containers. Required when sharedMedia.enabled is true; ignored otherwise.                                                                                                 | `""`    |
+
 ### Jellyfin parameters
 
 | Name                                            | Description                                                                                                                                                                                                        | Value                          |

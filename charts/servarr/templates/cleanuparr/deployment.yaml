@@ -53,9 +53,9 @@ spec:
           emptyDir: { }
           {{- end }}
         - name: media
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled }}
+          {{- if include "servarr.mediaEnabled" . }}
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-jellyfin-media
+            claimName: {{ include "servarr.mediaClaimName" . }}
           {{- else }}
           emptyDir: { }
           {{- end }}
@@ -71,7 +71,7 @@ spec:
           volumeMounts:
             - mountPath: /config
               name: config
-          {{- if and .Values.jellyfin.enabled .Values.jellyfin.persistence.media.enabled .Values.qbittorrent.persistence.enabled }}
+          {{- if and .Values.qbittorrent.persistence.enabled (include "servarr.mediaEnabled" .) }}
             - mountPath: "/media/{{ .Values.qbittorrent.persistence.path }}"
               name: media
               subPath: {{ .Values.qbittorrent.persistence.path }}

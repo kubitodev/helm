@@ -185,7 +185,7 @@ spec:
       - name: media
       {{- if .Values.jellyfin.persistence.media.enabled }}
         persistentVolumeClaim:
-          claimName: {{ if .Values.jellyfin.persistence.media.existingClaim }}{{ .Values.jellyfin.persistence.media.existingClaim }}{{- else }}{{ .Release.Name }}-jellyfin-media{{- end }}
+          claimName: {{ include "servarr.mediaClaimName" . }}
       {{- else }}
         emptyDir: {}
       {{- end }}
