@@ -557,6 +557,166 @@ qbittorrent:
     additionalVolumes: []
     additionalMounts: []
 
+## @section SABnzbd parameters
+
+## @param sabnzbd.enabled Whether to enable SABnzbd.
+## @param sabnzbd.replicaCount The number of replicas to deploy.
+## @param sabnzbd.image.repository The Docker repository to pull the image from.
+## @param sabnzbd.image.tag The image tag to use.
+## @param sabnzbd.image.pullPolicy The logic of image pulling.
+## @param sabnzbd.imagePullSecrets The image pull secrets to use.
+## @param sabnzbd.deployment.strategy.type The deployment strategy to use.
+## @param sabnzbd.serviceAccount.create Whether to create a service account.
+## @param sabnzbd.serviceAccount.annotations Additional annotations to add to the service account.
+## @param sabnzbd.serviceAccount.name The name of the service account to use. If not set and create is true, a new service account will be created with a generated name.
+## @param sabnzbd.podAnnotations Additional annotations to add to the pod.
+## @param sabnzbd.podSecurityContext The security context to use for the pod.
+## @param sabnzbd.securityContext The security context to use for the container.
+## @param sabnzbd.initContainers Additional init containers to add to the pod.
+## @param sabnzbd.service.type The type of service to create.
+## @param sabnzbd.service.port The port on which the service will run.
+## @param sabnzbd.service.nodePort The nodePort to use for the service. Only used if service.type is NodePort.
+## @param sabnzbd.ingress.enabled Whether to create an ingress for the service.
+## @param sabnzbd.ingress.className The ingress class name to use.
+## @param sabnzbd.ingress.annotations Additional annotations to add to the ingress.
+## @param sabnzbd.ingress.hosts[0].host The host to use for the ingress.
+## @param sabnzbd.ingress.hosts[0].paths[0].path The path to use for the ingress.
+## @param sabnzbd.ingress.hosts[0].paths[0].pathType The path type to use for the ingress.
+## @param sabnzbd.ingress.tls The TLS configuration for the ingress.
+## @param sabnzbd.resources The resources to use for the pod.
+## @param sabnzbd.startupProbe Startup probe configuration. Leave empty to disable.
+## @param sabnzbd.livenessProbe Liveness probe configuration. Leave empty to disable.
+## @param sabnzbd.readinessProbe Readiness probe configuration. Leave empty to disable.
+## @param sabnzbd.autoscaling.enabled Whether to enable autoscaling.
+## @param sabnzbd.autoscaling.minReplicas The minimum number of replicas to scale to.
+## @param sabnzbd.autoscaling.maxReplicas The maximum number of replicas to scale to.
+## @param sabnzbd.autoscaling.targetCPUUtilizationPercentage The target CPU utilization percentage to use for autoscaling.
+## @param sabnzbd.autoscaling.targetMemoryUtilizationPercentage The target memory utilization percentage to use for autoscaling.
+## @param sabnzbd.priorityClassName Kubernetes PriorityClass name for pod eviction priority. Leave empty to inherit the cluster's globalDefault PriorityClass.
+## @param sabnzbd.nodeSelector The node selector to use for the pod.
+## @param sabnzbd.podLabels Additional labels to add to the pod template.
+## @param sabnzbd.tolerations The tolerations to use for the pod.
+## @param sabnzbd.topologySpreadConstraints Control how pods are spread across your cluster among failure-domains such as regions, zones, nodes, and other user-defined topology domains.
+## @param sabnzbd.affinity The affinity to use for the pod.
+## @param sabnzbd.env.PUID The user ID to use for the pod.
+## @param sabnzbd.env.PGID The group ID to use for the pod.
+## @param sabnzbd.env.TZ The timezone to use for the pod.
+## @param sabnzbd.persistence.enabled Whether to enable persistence.
+## @param sabnzbd.persistence.path The path to use for the persistence. Don't use slashes.
+## @param sabnzbd.persistence.storageClass The storage class to use for the persistence.
+## @param sabnzbd.persistence.existingClaim The name of an existing claim to use for the persistence.
+## @param sabnzbd.persistence.accessMode The access mode to use for the persistence.
+## @param sabnzbd.persistence.size The size to use for the persistence.
+## @param sabnzbd.persistence.additionalVolumes Additional volumes to add to the pod.
+## @param sabnzbd.persistence.additionalMounts Additional volume mounts to add to the pod.
+##
+sabnzbd:
+  enabled: true
+  replicaCount: 1
+
+  image:
+    repository: lscr.io/linuxserver/sabnzbd
+    pullPolicy: IfNotPresent
+    tag: "4.5.4"
+
+  imagePullSecrets: []
+
+  deployment:
+    strategy:
+      type: Recreate
+
+  serviceAccount:
+    create: true
+    annotations: {}
+    name: ""
+
+  podAnnotations: {}
+
+  podSecurityContext: {}
+    # fsGroup: 2000
+
+  securityContext: {}
+    # capabilities:
+    #   drop:
+    #   - ALL
+    # readOnlyRootFilesystem: true
+    # runAsNonRoot: true
+    # runAsUser: 1000
+
+  initContainers: []
+    # - name: init-container
+    #   image: busybox
+    #   command: ['sh', '-c', 'echo "this is an init container"']
+
+  service:
+    type: ClusterIP
+    port: 8080
+    nodePort: ""
+
+  ingress:
+    enabled: false
+    className: ""
+    annotations: {}
+      # kubernetes.io/ingress.class: nginx
+      # kubernetes.io/tls-acme: "true"
+    hosts:
+      - host: chart-example.local
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+    tls: []
+    #  - secretName: chart-example-tls
+    #    hosts:
+    #      - chart-example.local
+
+  resources: {}
+    # limits:
+    #   cpu: 100m
+    #   memory: 128Mi
+    # requests:
+    #   cpu: 100m
+    #   memory: 128Mi
+
+  startupProbe: {}
+  livenessProbe: {}
+  readinessProbe: {}
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 100
+    targetCPUUtilizationPercentage: 80
+    targetMemoryUtilizationPercentage: 80
+
+  # -- Kubernetes PriorityClass name for pod eviction priority.
+  # Leave empty to inherit the cluster's globalDefault PriorityClass.
+  priorityClassName: ""
+
+  nodeSelector: {}
+
+  tolerations: []
+
+  affinity: {}
+
+  podLabels: {}
+
+  topologySpreadConstraints: []
+
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: "Europe/London"
+
+  persistence:
+    enabled: true
+    path: downloads
+    storageClass: ""
+    existingClaim: ""
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    additionalVolumes: []
+    additionalMounts: []
+
 ## @section Prowlarr parameters
 
 ## @param prowlarr.enabled Whether to enable Prowlarr.
