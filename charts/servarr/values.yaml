@@ -267,6 +267,7 @@ jellyfin:
 ## @param sonarr.persistence.existingClaim The name of an existing claim to use for the persistence.
 ## @param sonarr.persistence.accessMode The access mode to use for the persistence.
 ## @param sonarr.persistence.size The size to use for the persistence.
+## @param sonarr.persistence.chownMedia Whether to recursively chown Sonarr and qBittorrent media folders in the init container.
 ## @param sonarr.persistence.additionalVolumes Additional volumes to add to the pod.
 ## @param sonarr.persistence.additionalMounts Additional volume mounts to add to the pod.
 ##
@@ -382,6 +383,7 @@ sonarr:
   persistence:
     enabled: true
     path: tv
+    chownMedia: true
     storageClass: ""
     existingClaim: ""
     accessMode: ReadWriteOnce
@@ -1236,6 +1238,7 @@ bazarr:
 ## @param radarr.persistence.existingClaim The name of an existing claim to use for the persistence.
 ## @param radarr.persistence.accessMode The access mode to use for the persistence.
 ## @param radarr.persistence.size The size to use for the persistence.
+## @param radarr.persistence.chownMedia Whether to recursively chown Radarr and qBittorrent media folders in the init container.
 ## @param radarr.persistence.additionalVolumes Additional volumes to add to the pod.
 ## @param radarr.persistence.additionalMounts Additional volume mounts to add to the pod.
 ##
@@ -1350,6 +1353,7 @@ radarr:
   persistence:
     enabled: true
     path: movies
+    chownMedia: true
     storageClass: ""
     existingClaim: ""
     accessMode: ReadWriteOnce
@@ -1408,6 +1412,7 @@ radarr:
 ## @param lidarr.persistence.existingClaim The name of an existing claim to use for the persistence.
 ## @param lidarr.persistence.accessMode The access mode to use for the persistence.
 ## @param lidarr.persistence.size The size to use for the persistence.
+## @param lidarr.persistence.chownMedia Whether to recursively chown Lidarr and qBittorrent media folders in the init container.
 ## @param lidarr.persistence.additionalVolumes Additional volumes to add to the pod.
 ## @param lidarr.persistence.additionalMounts Additional volume mounts to add to the pod.
 ## @param lidarr.lidatube.enabled Whether to run the LidaTube sidecar (finds and downloads missing Lidarr albums via yt-dlp).
@@ -1532,6 +1537,7 @@ lidarr:
   persistence:
     enabled: true
     path: music
+    chownMedia: true
     storageClass: ""
     existingClaim: ""
     accessMode: ReadWriteOnce

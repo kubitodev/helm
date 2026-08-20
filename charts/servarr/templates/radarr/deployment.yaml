@@ -44,7 +44,7 @@ spec:
       initContainers:
         - name: init-directories
           image: busybox
-          command: ['sh', '-c', 'mkdir -p /media/{{ .Values.radarr.persistence.path }} /media/{{ .Values.qbittorrent.persistence.path }} && chown -R 1000:1000 /media/{{ .Values.radarr.persistence.path }} /media/{{ .Values.qbittorrent.persistence.path }}']
+          command: ['sh', '-c', 'mkdir -p /media/{{ .Values.radarr.persistence.path }} /media/{{ .Values.qbittorrent.persistence.path }}{{- if .Values.radarr.persistence.chownMedia }} && chown -R 1000:1000 /media/{{ .Values.radarr.persistence.path }} /media/{{ .Values.qbittorrent.persistence.path }}{{- end }}']
           volumeMounts:
             - name: media
               mountPath: /media
