@@ -170,6 +170,7 @@ The command removes all the Kubernetes components associated with the chart and 
 | `sonarr.persistence.existingClaim`                     | The name of an existing claim to use for the persistence.                                                                                     | `""`                         |
 | `sonarr.persistence.accessMode`                        | The access mode to use for the persistence.                                                                                                   | `ReadWriteOnce`              |
 | `sonarr.persistence.size`                              | The size to use for the persistence.                                                                                                          | `800Mi`                      |
+| `sonarr.persistence.chownMedia`                        | Whether to recursively chown Sonarr and qBittorrent media folders in the init container.                                                      | `true`                       |
 | `sonarr.persistence.additionalVolumes`                 | Additional volumes to add to the pod.                                                                                                         | `[]`                         |
 | `sonarr.persistence.additionalMounts`                  | Additional volume mounts to add to the pod.                                                                                                   | `[]`                         |
 
@@ -496,6 +497,7 @@ The command removes all the Kubernetes components associated with the chart and 
 | `radarr.persistence.existingClaim`                     | The name of an existing claim to use for the persistence.                                                                                     | `""`                         |
 | `radarr.persistence.accessMode`                        | The access mode to use for the persistence.                                                                                                   | `ReadWriteOnce`              |
 | `radarr.persistence.size`                              | The size to use for the persistence.                                                                                                          | `800Mi`                      |
+| `radarr.persistence.chownMedia`                        | Whether to recursively chown Radarr and qBittorrent media folders in the init container.                                                      | `true`                       |
 | `radarr.persistence.additionalVolumes`                 | Additional volumes to add to the pod.                                                                                                         | `[]`                         |
 | `radarr.persistence.additionalMounts`                  | Additional volume mounts to add to the pod.                                                                                                   | `[]`                         |
 
@@ -552,6 +554,7 @@ The command removes all the Kubernetes components associated with the chart and 
 | `lidarr.persistence.existingClaim`                     | The name of an existing claim to use for the persistence.                                                                                     | `""`                         |
 | `lidarr.persistence.accessMode`                        | The access mode to use for the persistence.                                                                                                   | `ReadWriteOnce`              |
 | `lidarr.persistence.size`                              | The size to use for the persistence.                                                                                                          | `800Mi`                      |
+| `lidarr.persistence.chownMedia`                        | Whether to recursively chown Lidarr and qBittorrent media folders in the init container.                                                      | `true`                       |
 | `lidarr.persistence.additionalVolumes`                 | Additional volumes to add to the pod.                                                                                                         | `[]`                         |
 | `lidarr.persistence.additionalMounts`                  | Additional volume mounts to add to the pod.                                                                                                   | `[]`                         |
 | `lidarr.lidatube.enabled`                              | Whether to run the LidaTube sidecar (finds and downloads missing Lidarr albums via yt-dlp).                                                   | `false`                      |
