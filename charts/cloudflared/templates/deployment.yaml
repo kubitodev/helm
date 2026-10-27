@@ -37,6 +37,10 @@ spec:
         - --loglevel
         - {{ .Values.logLevel }}
         {{- end }}
+        {{- if .Values.protocol }}
+        - --protocol
+        - {{ .Values.protocol }}
+        {{- end }}
         {{- if .Values.local.enabled }}
         - --config
         - /etc/cloudflared/config.yaml
@@ -47,7 +51,7 @@ spec:
         - $(CF_MANAGED_TUNNEL_TOKEN)
         {{- end }}
         name: {{ .Release.Name }}
-        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
         imagePullPolicy: {{ .Values.image.imagePullPolicy }}
         {{- if .Values.managed.enabled }}
         env:

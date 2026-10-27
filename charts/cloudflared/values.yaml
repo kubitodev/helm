@@ -7,8 +7,11 @@
 ## @param image.imagePullPolicy The logic of image pulling.
 ##
 image:
+  # -- The docker image repository to use
   repository: cloudflare/cloudflared
-  tag: "2026.3.0"
+  # -- Overrides the image tag whose default is the chart appVersion.
+  tag: ""
+  # -- This sets the pull policy for images.
   imagePullPolicy: IfNotPresent
 
 ## @section Deployment parameters
@@ -43,6 +46,9 @@ readinessProbe: {}
 
 ## @param logLevel The log level to use for the tunnel.
 logLevel: info
+
+## @param protocol The protocol used to establish a connection between cloudflared and the Cloudflare global network. Available values are auto, http2, and quic.
+protocol: auto
 
 ## @param priorityClassName The priority class name to use for the tunnel.
 priorityClassName: ""
