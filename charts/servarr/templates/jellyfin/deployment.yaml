@@ -56,13 +56,19 @@ spec:
         - name: {{ .Release.Name }}
           image: "{{ .Values.jellyfin.image.repository }}:{{ .Values.jellyfin.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.jellyfin.image.pullPolicy }}
-        {{ if .Values.jellyfin.extraEnvVars }}
+        {{- if or .Values.jellyfin.env .Values.jellyfin.extraEnvVars }}
           env:
-            {{- toYaml .Values.jellyfin.extraEnvVars | nindent 12 }}
-        {{- end }}
-        {{ if .Values.jellyfin.securityContext }}
-          securityContext:
-            {{- toYaml .Values.jellyfin.securityContext | nindent 12 }}
+            {{- range $k, $v := .Values.jellyfin.env }}
+            - name: {{ $k }}
+              {{- if kindIs "map" $v }}
+              {{- toYaml $v | nindent 14 }}
+              {{- else }}
+              value: {{ $v | quote }}
+              {{- end }}
+            {{- end }}
+            {{- with .Values.jellyfin.extraEnvVars }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
         {{- end }}
           ports:
             - name: http
