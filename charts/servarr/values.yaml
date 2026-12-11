@@ -48,6 +48,10 @@
 ## @param jellyfin.affinity The affinity to use for the pod.
 ## @param jellyfin.extraVolumes Additional volumes to add to the pod.
 ## @param jellyfin.extraVolumeMounts Additional volume mounts to add to the pod.
+## @param jellyfin.env.PUID The user ID to use for the pod.
+## @param jellyfin.env.PGID The group ID to use for the pod.
+## @param jellyfin.env.TZ The timezone to use for the pod.
+## @param jellyfin.env.UMASK The umask to use for the pod.
 ## @param jellyfin.extraEnvVars Additional environment variables to add to the pod.
 ## @param jellyfin.extraInitContainers Additional init containers to add to the pod.
 ## @param jellyfin.extraContainers Additional sidecar containers to add to the pod.
@@ -165,6 +169,12 @@ jellyfin:
   extraVolumeMounts: []
     #- mountPath: /dev/dri/renderD129
     #  name: renderD129
+
+  env:
+    PUID: "1000"
+    PGID: "1000"
+    TZ: "Europe/London"
+    UMASK: "002"
 
   extraEnvVars: []
     #- name: MY_ENV_VAR
